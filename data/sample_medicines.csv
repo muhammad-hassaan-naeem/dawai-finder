@@ -1,0 +1,461 @@
+generic_name,category,brand_name,manufacturer,form,strength,mrp_pkr
+Paracetamol,Analgesic,Panadol,GSK,Tablet,500mg,35
+Paracetamol,Analgesic,Calpol,GSK,Syrup,120mg/5ml,85
+Paracetamol,Analgesic,Febrol,Getz Pharma,Tablet,500mg,22
+Paracetamol,Analgesic,Paracin,Hilton Pharma,Tablet,500mg,20
+Paracetamol,Analgesic,Tempra,Sanofi,Syrup,120mg/5ml,78
+Paracetamol,Analgesic,Panadol Extra,GSK,Tablet,500mg,55
+Paracetamol,Analgesic,Panadol CF,GSK,Tablet,500mg,65
+Paracetamol,Analgesic,Efsol,Efroze,Tablet,500mg,18
+Paracetamol,Analgesic,Tylenol,J&J,Tablet,500mg,95
+Paracetamol,Analgesic,Acamol,Novartis,Tablet,500mg,30
+Ibuprofen,Analgesic,Brufen,Abbott,Tablet,400mg,120
+Ibuprofen,Analgesic,Ibufen,Getz Pharma,Tablet,400mg,55
+Ibuprofen,Analgesic,Fenbufen,Hilton Pharma,Tablet,400mg,48
+Ibuprofen,Analgesic,Nurofen,Reckitt,Tablet,400mg,180
+Ibuprofen,Analgesic,Advil,Pfizer,Tablet,400mg,220
+Ibuprofen,Analgesic,Ibupak,Sami Pharma,Tablet,400mg,42
+Ibuprofen,Analgesic,Profen,Brookes Pharma,Tablet,400mg,38
+Ibuprofen,Analgesic,Febratic,AGP,Tablet,400mg,45
+Ibuprofen,Analgesic,Motrin,J&J,Tablet,400mg,195
+Tramadol,Analgesic,Tramal,Grunenthal,Capsule,50mg,380
+Tramadol,Analgesic,Tramol,Getz Pharma,Capsule,50mg,145
+Tramadol,Analgesic,Ultram,Pfizer,Tablet,50mg,420
+Tramadol,Analgesic,Tradol,Hilton Pharma,Capsule,50mg,130
+Tramadol,Analgesic,Contramal,Sami Pharma,Capsule,50mg,125
+Tramadol,Analgesic,Tramagesic,Brookes Pharma,Capsule,50mg,118
+Amoxicillin,Antibiotic,Amoxil,GSK,Capsule,500mg,180
+Amoxicillin,Antibiotic,Trimox,Sami Pharma,Capsule,500mg,95
+Amoxicillin,Antibiotic,Flemoxin,Abbott,Tablet,500mg,210
+Amoxicillin,Antibiotic,Ospamox,Hilton Pharma,Capsule,500mg,88
+Amoxicillin,Antibiotic,Moxacil,Getz Pharma,Capsule,500mg,82
+Amoxicillin,Antibiotic,Amoxicap,Brookes Pharma,Capsule,500mg,75
+Amoxicillin,Antibiotic,Clamoxyl,GSK,Capsule,500mg,195
+Amoxicillin,Antibiotic,Polymox,Sami Pharma,Capsule,500mg,90
+Amoxicillin,Antibiotic,Dispermox,Abbott,Tablet,500mg,200
+Amoxicillin,Antibiotic,Amoxicare,Hilton Pharma,Capsule,500mg,72
+Co-Amoxiclav,Antibiotic,Augmentin,GSK,Tablet,625mg,680
+Co-Amoxiclav,Antibiotic,Amclav,Getz Pharma,Tablet,625mg,320
+Co-Amoxiclav,Antibiotic,Clavam,Hilton Pharma,Tablet,625mg,295
+Co-Amoxiclav,Antibiotic,Duomox,Sami Pharma,Tablet,625mg,275
+Co-Amoxiclav,Antibiotic,Broadclav,Brookes Pharma,Tablet,625mg,260
+Co-Amoxiclav,Antibiotic,Augmentin ES,GSK,Suspension,600mg/5ml,850
+Co-Amoxiclav,Antibiotic,Curam,Abbott,Tablet,625mg,650
+Co-Amoxiclav,Antibiotic,Amoxiclav,AGP,Tablet,625mg,285
+Co-Amoxiclav,Antibiotic,Clavamox,Pfizer,Tablet,625mg,710
+Co-Amoxiclav,Antibiotic,Moxclav,Efroze,Tablet,625mg,255
+Azithromycin,Antibiotic,Zithromax,Pfizer,Tablet,500mg,880
+Azithromycin,Antibiotic,Azithro,Getz Pharma,Tablet,500mg,285
+Azithromycin,Antibiotic,Azicip,Hilton Pharma,Tablet,500mg,265
+Azithromycin,Antibiotic,Zithrox,Brookes Pharma,Tablet,500mg,248
+Azithromycin,Antibiotic,Zimax,Sami Pharma,Tablet,500mg,235
+Azithromycin,Antibiotic,Azee,Sun Pharma,Tablet,500mg,220
+Azithromycin,Antibiotic,Azomycin,Abbott,Tablet,500mg,800
+Azithromycin,Antibiotic,Azitrex,AGP,Tablet,500mg,210
+Azithromycin,Antibiotic,Zycin,Efroze,Tablet,500mg,195
+Azithromycin,Antibiotic,Azibact,Indus Pharma,Tablet,500mg,205
+Ciprofloxacin,Antibiotic,Cipro,Bayer,Tablet,500mg,520
+Ciprofloxacin,Antibiotic,Ciproxin,Getz Pharma,Tablet,500mg,185
+Ciprofloxacin,Antibiotic,Floxip,Hilton Pharma,Tablet,500mg,172
+Ciprofloxacin,Antibiotic,Ciplox,Brookes Pharma,Tablet,500mg,158
+Ciprofloxacin,Antibiotic,Bactiflox,Sami Pharma,Tablet,500mg,145
+Ciprofloxacin,Antibiotic,Ciprobid,Pfizer,Tablet,500mg,490
+Ciprofloxacin,Antibiotic,Quintor,Sun Pharma,Tablet,500mg,138
+Ciprofloxacin,Antibiotic,Cifran,Ranbaxy,Tablet,500mg,165
+Ciprofloxacin,Antibiotic,Ciflox,AGP,Tablet,500mg,142
+Ciprofloxacin,Antibiotic,Cipla,Cipla,Tablet,500mg,130
+Metronidazole,Antibiotic,Flagyl,Sanofi,Tablet,400mg,85
+Metronidazole,Antibiotic,Metrozol,Getz Pharma,Tablet,400mg,35
+Metronidazole,Antibiotic,Flagystatin,Sanofi,Suppository,500mg,220
+Metronidazole,Antibiotic,Metronid,Hilton Pharma,Tablet,400mg,28
+Metronidazole,Antibiotic,Trichazole,Brookes Pharma,Tablet,400mg,25
+Metronidazole,Antibiotic,Metrocid,Sami Pharma,Tablet,400mg,22
+Metronidazole,Antibiotic,Rozex,Galderma,Gel,0.75%,580
+Metronidazole,Antibiotic,Nidagel,Sami Pharma,Gel,0.75%,250
+Doxycycline,Antibiotic,Vibramycin,Pfizer,Capsule,100mg,420
+Doxycycline,Antibiotic,Doxycip,Getz Pharma,Capsule,100mg,115
+Doxycycline,Antibiotic,Doxtran,Hilton Pharma,Capsule,100mg,105
+Doxycycline,Antibiotic,Cyclidox,Brookes Pharma,Capsule,100mg,95
+Doxycycline,Antibiotic,Doxymycin,Sami Pharma,Capsule,100mg,88
+Doxycycline,Antibiotic,Periostat,Collagenex,Tablet,20mg,780
+Doxycycline,Antibiotic,Doxylin,AGP,Capsule,100mg,82
+Cefixime,Antibiotic,Suprax,Lupin,Capsule,400mg,650
+Cefixime,Antibiotic,Cefspan,Getz Pharma,Capsule,400mg,280
+Cefixime,Antibiotic,Cefixor,Hilton Pharma,Capsule,400mg,260
+Cefixime,Antibiotic,Cefim,Brookes Pharma,Capsule,400mg,245
+Cefixime,Antibiotic,Cefix,Sami Pharma,Capsule,400mg,235
+Cefixime,Antibiotic,Taxim-O,Abbott,Tablet,400mg,620
+Cefixime,Antibiotic,Mahacef,Sami Pharma,Capsule,200mg,145
+Cefixime,Antibiotic,Topcef,Indus Pharma,Tablet,400mg,220
+Cefixime,Antibiotic,Zifi,FDC,Tablet,400mg,210
+Omeprazole,Proton Pump Inhibitor,Losec,AstraZeneca,Capsule,20mg,420
+Omeprazole,Proton Pump Inhibitor,Risek,Getz Pharma,Capsule,20mg,185
+Omeprazole,Proton Pump Inhibitor,Omez,Brookes Pharma,Capsule,20mg,160
+Omeprazole,Proton Pump Inhibitor,Protium,Hilton Pharma,Capsule,20mg,145
+Omeprazole,Proton Pump Inhibitor,Gasec,Sami Pharma,Capsule,20mg,138
+Omeprazole,Proton Pump Inhibitor,Prilosec,AstraZeneca,Tablet,20mg,460
+Omeprazole,Proton Pump Inhibitor,Zegerid,Santarus,Capsule,20mg,390
+Omeprazole,Proton Pump Inhibitor,Omeprol,AGP,Capsule,20mg,130
+Omeprazole,Proton Pump Inhibitor,Omefast,Efroze,Capsule,20mg,125
+Omeprazole,Proton Pump Inhibitor,Omepod,Indus Pharma,Capsule,20mg,120
+Pantoprazole,Proton Pump Inhibitor,Controloc,Pfizer,Tablet,40mg,580
+Pantoprazole,Proton Pump Inhibitor,Pantozol,Getz Pharma,Tablet,40mg,195
+Pantoprazole,Proton Pump Inhibitor,Pantop,Hilton Pharma,Tablet,40mg,175
+Pantoprazole,Proton Pump Inhibitor,Ulcozol,Brookes Pharma,Tablet,40mg,160
+Pantoprazole,Proton Pump Inhibitor,Pantec,Sami Pharma,Tablet,40mg,148
+Pantoprazole,Proton Pump Inhibitor,Protonix,Pfizer,Tablet,40mg,550
+Pantoprazole,Proton Pump Inhibitor,Pantocid,Sun Pharma,Tablet,40mg,138
+Pantoprazole,Proton Pump Inhibitor,Pantium,AGP,Tablet,40mg,130
+Lansoprazole,Proton Pump Inhibitor,Prevacid,Abbott,Capsule,30mg,680
+Lansoprazole,Proton Pump Inhibitor,Lansox,Getz Pharma,Capsule,30mg,210
+Lansoprazole,Proton Pump Inhibitor,Lanzol,Hilton Pharma,Capsule,30mg,190
+Lansoprazole,Proton Pump Inhibitor,Lanston,Brookes Pharma,Capsule,30mg,175
+Lansoprazole,Proton Pump Inhibitor,Lanzar,Sami Pharma,Capsule,30mg,162
+Lansoprazole,Proton Pump Inhibitor,Zoton,Pfizer,Capsule,30mg,650
+Lansoprazole,Proton Pump Inhibitor,Lanzopro,AGP,Capsule,30mg,150
+Metformin,Antidiabetic,Glucophage,Merck,Tablet,500mg,280
+Metformin,Antidiabetic,Gluformin,Getz Pharma,Tablet,500mg,95
+Metformin,Antidiabetic,Metforal,Hilton Pharma,Tablet,500mg,88
+Metformin,Antidiabetic,Diaformin,Brookes Pharma,Tablet,500mg,82
+Metformin,Antidiabetic,Formet,Sami Pharma,Tablet,500mg,78
+Metformin,Antidiabetic,Glucophage XR,Merck,Tablet,500mg,320
+Metformin,Antidiabetic,Diabex,Pacific Pharma,Tablet,500mg,72
+Metformin,Antidiabetic,Riomet,Sun Pharma,Syrup,500mg/5ml,180
+Metformin,Antidiabetic,Glycon,Getz Pharma,Tablet,1000mg,165
+Metformin,Antidiabetic,Bigomet,Sami Pharma,Tablet,500mg,70
+Glibenclamide,Antidiabetic,Daonil,Sanofi,Tablet,5mg,145
+Glibenclamide,Antidiabetic,Euglucon,Roche,Tablet,5mg,165
+Glibenclamide,Antidiabetic,Glibenil,Getz Pharma,Tablet,5mg,55
+Glibenclamide,Antidiabetic,Gliben,Hilton Pharma,Tablet,5mg,48
+Glibenclamide,Antidiabetic,Glucovance,Merck,Tablet,2.5mg,180
+Glibenclamide,Antidiabetic,Maninil,Berlin Chemie,Tablet,5mg,155
+Glibenclamide,Antidiabetic,Diabeta,Sanofi,Tablet,5mg,140
+Glimepiride,Antidiabetic,Amaryl,Sanofi,Tablet,2mg,420
+Glimepiride,Antidiabetic,Glimpid,Getz Pharma,Tablet,2mg,145
+Glimepiride,Antidiabetic,Glimepril,Hilton Pharma,Tablet,2mg,132
+Glimepiride,Antidiabetic,Glimperil,Brookes Pharma,Tablet,2mg,118
+Glimepiride,Antidiabetic,Glimestar,Sami Pharma,Tablet,2mg,110
+Glimepiride,Antidiabetic,Glimaday,Sun Pharma,Tablet,2mg,105
+Glimepiride,Antidiabetic,Ozempic,Novo Nordisk,Tablet,2mg,480
+Atorvastatin,Statin,Lipitor,Pfizer,Tablet,20mg,850
+Atorvastatin,Statin,Atova,Getz Pharma,Tablet,20mg,310
+Atorvastatin,Statin,Atorva,Hilton Pharma,Tablet,20mg,290
+Atorvastatin,Statin,Storvas,Sun Pharma,Tablet,20mg,275
+Atorvastatin,Statin,Lipvas,Sami Pharma,Tablet,20mg,260
+Atorvastatin,Statin,Torvast,Pfizer,Tablet,20mg,820
+Atorvastatin,Statin,Aztor,Sun Pharma,Tablet,20mg,250
+Atorvastatin,Statin,Atorlip,Cipla,Tablet,20mg,240
+Atorvastatin,Statin,Atorfit,Brookes Pharma,Tablet,20mg,235
+Atorvastatin,Statin,Stator,AGP,Tablet,20mg,228
+Rosuvastatin,Statin,Crestor,AstraZeneca,Tablet,10mg,920
+Rosuvastatin,Statin,Rosave,Sun Pharma,Tablet,10mg,320
+Rosuvastatin,Statin,Rosuvas,Getz Pharma,Tablet,10mg,295
+Rosuvastatin,Statin,Rozucor,Hilton Pharma,Tablet,10mg,278
+Rosuvastatin,Statin,Rosulip,Sami Pharma,Tablet,10mg,260
+Rosuvastatin,Statin,Rositab,Brookes Pharma,Tablet,10mg,245
+Rosuvastatin,Statin,Zuvamor,Indus Pharma,Tablet,10mg,235
+Simvastatin,Statin,Zocor,Merck,Tablet,20mg,680
+Simvastatin,Statin,Simvor,Getz Pharma,Tablet,20mg,185
+Simvastatin,Statin,Simvatin,Hilton Pharma,Tablet,20mg,170
+Simvastatin,Statin,Simcard,Brookes Pharma,Tablet,20mg,155
+Simvastatin,Statin,Simvast,Sami Pharma,Tablet,20mg,145
+Simvastatin,Statin,Vytorin,Merck,Tablet,20mg,780
+Simvastatin,Statin,Sinvacor,AGP,Tablet,20mg,138
+Amlodipine,Antihypertensive,Norvasc,Pfizer,Tablet,5mg,620
+Amlodipine,Antihypertensive,Amlong,Getz Pharma,Tablet,5mg,195
+Amlodipine,Antihypertensive,Stamlo,Hilton Pharma,Tablet,5mg,178
+Amlodipine,Antihypertensive,Amlopress,Brookes Pharma,Tablet,5mg,162
+Amlodipine,Antihypertensive,Amlod,Sami Pharma,Tablet,5mg,148
+Amlodipine,Antihypertensive,Istin,Pfizer,Tablet,5mg,600
+Amlodipine,Antihypertensive,Perivasc,Abbott,Tablet,5mg,580
+Amlodipine,Antihypertensive,Amlopin,Sun Pharma,Tablet,5mg,138
+Amlodipine,Antihypertensive,Amlodac,Zydus,Tablet,5mg,132
+Amlodipine,Antihypertensive,Amlopine,Indus Pharma,Tablet,5mg,128
+Losartan,Antihypertensive,Cozaar,Merck,Tablet,50mg,680
+Losartan,Antihypertensive,Losacar,Getz Pharma,Tablet,50mg,195
+Losartan,Antihypertensive,Losatan,Hilton Pharma,Tablet,50mg,178
+Losartan,Antihypertensive,Lortaan,Brookes Pharma,Tablet,50mg,162
+Losartan,Antihypertensive,Losazaar,Sami Pharma,Tablet,50mg,148
+Losartan,Antihypertensive,Hyzaar,Merck,Tablet,50mg,720
+Losartan,Antihypertensive,Repace,Cipla,Tablet,50mg,138
+Losartan,Antihypertensive,Losar,Sun Pharma,Tablet,50mg,132
+Atenolol,Antihypertensive,Tenormin,AstraZeneca,Tablet,50mg,280
+Atenolol,Antihypertensive,Ateno,Getz Pharma,Tablet,50mg,85
+Atenolol,Antihypertensive,Atenol,Hilton Pharma,Tablet,50mg,75
+Atenolol,Antihypertensive,Tenolol,Brookes Pharma,Tablet,50mg,68
+Atenolol,Antihypertensive,Atbet,Sami Pharma,Tablet,50mg,62
+Atenolol,Antihypertensive,Blokium,Almirall,Tablet,50mg,270
+Atenolol,Antihypertensive,Atecard,Sun Pharma,Tablet,50mg,58
+Atenolol,Antihypertensive,Betacar,AGP,Tablet,50mg,55
+Ramipril,Antihypertensive,Altace,Sanofi,Capsule,5mg,480
+Ramipril,Antihypertensive,Ramace,Getz Pharma,Tablet,5mg,155
+Ramipril,Antihypertensive,Cardace,Hoechst,Tablet,5mg,520
+Ramipril,Antihypertensive,Ramipres,Hilton Pharma,Tablet,5mg,138
+Ramipril,Antihypertensive,Ramitab,Brookes Pharma,Tablet,5mg,125
+Ramipril,Antihypertensive,Tritace,Sanofi,Tablet,5mg,460
+Ramipril,Antihypertensive,Rampril,Sami Pharma,Tablet,5mg,118
+Ramipril,Antihypertensive,Ramzide,Sun Pharma,Tablet,5mg,112
+Diclofenac,NSAID,Voltaren,Novartis,Tablet,50mg,280
+Diclofenac,NSAID,Dicloran,Getz Pharma,Tablet,50mg,98
+Diclofenac,NSAID,Dolan,Hilton Pharma,Tablet,50mg,88
+Diclofenac,NSAID,Cataflam,Novartis,Tablet,50mg,265
+Diclofenac,NSAID,Fenak,Brookes Pharma,Tablet,50mg,82
+Diclofenac,NSAID,Diclac,Stada,Tablet,50mg,250
+Diclofenac,NSAID,Rhumalgan,Berk,Tablet,50mg,230
+Diclofenac,NSAID,Diclofen,Sami Pharma,Tablet,50mg,75
+Diclofenac,NSAID,Voveran,Novartis,Tablet,50mg,260
+Diclofenac,NSAID,Defenac,AGP,Tablet,50mg,70
+Naproxen,NSAID,Naprosyn,Roche,Tablet,500mg,320
+Naproxen,NSAID,Naprox,Getz Pharma,Tablet,500mg,110
+Naproxen,NSAID,Naprorex,Hilton Pharma,Tablet,500mg,98
+Naproxen,NSAID,Naprogesic,Sami Pharma,Tablet,500mg,88
+Naproxen,NSAID,Aleve,Bayer,Tablet,220mg,380
+Naproxen,NSAID,Napratec,Pharmacia,Tablet,500mg,295
+Naproxen,NSAID,Synflex,Roche,Tablet,275mg,280
+Celecoxib,NSAID,Celebrex,Pfizer,Capsule,200mg,680
+Celecoxib,NSAID,Celact,Getz Pharma,Capsule,200mg,220
+Celecoxib,NSAID,Celecox,Hilton Pharma,Capsule,200mg,198
+Celecoxib,NSAID,Cobix,Brookes Pharma,Capsule,200mg,185
+Celecoxib,NSAID,Celib,Sami Pharma,Capsule,200mg,175
+Celecoxib,NSAID,Celcox,Sun Pharma,Capsule,200mg,165
+Celecoxib,NSAID,Celacox,AGP,Capsule,200mg,158
+Cetirizine,Antihistamine,Zyrtec,UCB,Tablet,10mg,320
+Cetirizine,Antihistamine,Risina,Getz Pharma,Tablet,10mg,88
+Cetirizine,Antihistamine,Citrazine,Hilton Pharma,Tablet,10mg,78
+Cetirizine,Antihistamine,Alerfast,Brookes Pharma,Tablet,10mg,72
+Cetirizine,Antihistamine,Cetzine,Sami Pharma,Tablet,10mg,65
+Cetirizine,Antihistamine,Reactine,Pfizer,Tablet,10mg,295
+Cetirizine,Antihistamine,Alerid,Cipla,Tablet,10mg,58
+Cetirizine,Antihistamine,Okacet,Cipla,Tablet,10mg,55
+Cetirizine,Antihistamine,Histacet,AGP,Tablet,10mg,52
+Loratadine,Antihistamine,Claritin,Bayer,Tablet,10mg,380
+Loratadine,Antihistamine,Lorad,Getz Pharma,Tablet,10mg,98
+Loratadine,Antihistamine,Loratin,Hilton Pharma,Tablet,10mg,88
+Loratadine,Antihistamine,Lorastine,Brookes Pharma,Tablet,10mg,78
+Loratadine,Antihistamine,Lorano,Sami Pharma,Tablet,10mg,72
+Loratadine,Antihistamine,Alavert,Wyeth,Tablet,10mg,360
+Loratadine,Antihistamine,Clarityne,Bayer,Tablet,10mg,365
+Fexofenadine,Antihistamine,Allegra,Sanofi,Tablet,120mg,520
+Fexofenadine,Antihistamine,Fexet,Getz Pharma,Tablet,120mg,145
+Fexofenadine,Antihistamine,Telfexo,Hilton Pharma,Tablet,120mg,130
+Fexofenadine,Antihistamine,Fexodine,Brookes Pharma,Tablet,120mg,118
+Fexofenadine,Antihistamine,Fexofen,Sami Pharma,Tablet,120mg,108
+Fexofenadine,Antihistamine,Telfast,Sanofi,Tablet,120mg,495
+Fexofenadine,Antihistamine,Fexofed,AGP,Tablet,120mg,100
+Salbutamol,Respiratory,Ventolin,GSK,Inhaler,100mcg,420
+Salbutamol,Respiratory,Asthalin,Cipla,Inhaler,100mcg,185
+Salbutamol,Respiratory,Sultanol,Boehringer,Inhaler,100mcg,380
+Salbutamol,Respiratory,Salbu,Getz Pharma,Tablet,4mg,45
+Salbutamol,Respiratory,Proventil,Schering,Inhaler,100mcg,390
+Salbutamol,Respiratory,Salbetol,Hilton Pharma,Tablet,4mg,38
+Salbutamol,Respiratory,Salamol,IVAX,Inhaler,100mcg,360
+Salbutamol,Respiratory,Ventolin Nebules,GSK,Nebulizer,2.5mg,250
+Montelukast,Respiratory,Singulair,Merck,Tablet,10mg,820
+Montelukast,Respiratory,Montair,Cipla,Tablet,10mg,280
+Montelukast,Respiratory,Lukast,Getz Pharma,Tablet,10mg,245
+Montelukast,Respiratory,Montek,Sun Pharma,Tablet,10mg,225
+Montelukast,Respiratory,Romilast,Hilton Pharma,Tablet,10mg,210
+Montelukast,Respiratory,Montarid,Brookes Pharma,Tablet,10mg,198
+Montelukast,Respiratory,Montecid,Sami Pharma,Tablet,10mg,188
+Montelukast,Respiratory,Asmalair,AGP,Tablet,10mg,178
+Fluticasone,Respiratory,Flixotide,GSK,Inhaler,125mcg,880
+Fluticasone,Respiratory,Flixonase,GSK,Nasal Spray,50mcg,620
+Fluticasone,Respiratory,Flovent,GSK,Inhaler,125mcg,850
+Fluticasone,Respiratory,Flutivate,GSK,Cream,0.05%,380
+Fluticasone,Respiratory,Cutivate,GSK,Cream,0.05%,360
+Fluticasone,Respiratory,Flutinat,Getz Pharma,Inhaler,125mcg,380
+Fluticasone,Respiratory,Flunase,Hilton Pharma,Nasal Spray,50mcg,280
+Sertraline,Psychotropic,Zoloft,Pfizer,Tablet,50mg,680
+Sertraline,Psychotropic,Lustral,Pfizer,Tablet,50mg,650
+Sertraline,Psychotropic,Sertagen,Getz Pharma,Tablet,50mg,195
+Sertraline,Psychotropic,Sertralin,Hilton Pharma,Tablet,50mg,175
+Sertraline,Psychotropic,Antidep,Brookes Pharma,Tablet,50mg,162
+Sertraline,Psychotropic,Serlift,Sun Pharma,Tablet,50mg,148
+Sertraline,Psychotropic,Setaloft,Sami Pharma,Tablet,50mg,138
+Sertraline,Psychotropic,Gladem,Merck,Tablet,50mg,620
+Escitalopram,Psychotropic,Lexapro,Lundbeck,Tablet,10mg,780
+Escitalopram,Psychotropic,Cipralex,Lundbeck,Tablet,10mg,750
+Escitalopram,Psychotropic,Escitop,Getz Pharma,Tablet,10mg,225
+Escitalopram,Psychotropic,Lexam,Hilton Pharma,Tablet,10mg,205
+Escitalopram,Psychotropic,Ezoloft,Brookes Pharma,Tablet,10mg,188
+Escitalopram,Psychotropic,Escita,Sami Pharma,Tablet,10mg,175
+Escitalopram,Psychotropic,Esobax,Sun Pharma,Tablet,10mg,162
+Alprazolam,Psychotropic,Xanax,Pfizer,Tablet,0.5mg,280
+Alprazolam,Psychotropic,Alpraz,Getz Pharma,Tablet,0.5mg,85
+Alprazolam,Psychotropic,Alzolam,Hilton Pharma,Tablet,0.5mg,75
+Alprazolam,Psychotropic,Restyl,Sun Pharma,Tablet,0.5mg,68
+Alprazolam,Psychotropic,Alprax,Sami Pharma,Tablet,0.5mg,62
+Alprazolam,Psychotropic,Tafil,Pfizer,Tablet,0.5mg,265
+Alprazolam,Psychotropic,Helex,Krka,Tablet,0.5mg,250
+Prednisolone,Corticosteroid,Prednisolone,GSK,Tablet,5mg,85
+Prednisolone,Corticosteroid,Deltacortril,Pfizer,Tablet,5mg,180
+Prednisolone,Corticosteroid,Sterolone,Getz Pharma,Tablet,5mg,35
+Prednisolone,Corticosteroid,Predone,Hilton Pharma,Tablet,5mg,28
+Prednisolone,Corticosteroid,Predsol,Brookes Pharma,Tablet,5mg,25
+Prednisolone,Corticosteroid,Meticortelone,Sanofi,Tablet,5mg,165
+Prednisolone,Corticosteroid,Prelone,Muro,Syrup,5mg/5ml,320
+Dexamethasone,Corticosteroid,Decadron,Merck,Tablet,0.5mg,280
+Dexamethasone,Corticosteroid,Dexacort,Getz Pharma,Injection,4mg,85
+Dexamethasone,Corticosteroid,Dexona,Zydus,Tablet,0.5mg,45
+Dexamethasone,Corticosteroid,Dexa,Hilton Pharma,Tablet,0.5mg,38
+Dexamethasone,Corticosteroid,Dexolone,Brookes Pharma,Tablet,0.5mg,32
+Dexamethasone,Corticosteroid,Oradexon,Organon,Tablet,0.5mg,265
+Warfarin,Anticoagulant,Coumadin,BMS,Tablet,5mg,380
+Warfarin,Anticoagulant,Warfin,Getz Pharma,Tablet,5mg,95
+Warfarin,Anticoagulant,Warfaid,Hilton Pharma,Tablet,5mg,85
+Warfarin,Anticoagulant,Coumadine,Sami Pharma,Tablet,5mg,78
+Warfarin,Anticoagulant,Marevan,GlaxoSmithKline,Tablet,5mg,360
+Warfarin,Anticoagulant,Warf,Sun Pharma,Tablet,5mg,72
+Clopidogrel,Anticoagulant,Plavix,Sanofi,Tablet,75mg,680
+Clopidogrel,Anticoagulant,Clopid,Getz Pharma,Tablet,75mg,180
+Clopidogrel,Anticoagulant,Clopilet,Sun Pharma,Tablet,75mg,162
+Clopidogrel,Anticoagulant,Displet,Hilton Pharma,Tablet,75mg,148
+Clopidogrel,Anticoagulant,Clopivas,Cipla,Tablet,75mg,138
+Clopidogrel,Anticoagulant,Deplatt,Torrent,Tablet,75mg,128
+Clopidogrel,Anticoagulant,Antiagg,Brookes Pharma,Tablet,75mg,118
+Insulin Glargine,Antidiabetic,Lantus,Sanofi,Injection,100IU/ml,1850
+Insulin Glargine,Antidiabetic,Basaglar,Eli Lilly,Injection,100IU/ml,1650
+Insulin Glargine,Antidiabetic,Toujeo,Sanofi,Injection,300IU/ml,2200
+Insulin Glargine,Antidiabetic,Abasaglar,Eli Lilly,Injection,100IU/ml,1580
+Insulin Glargine,Antidiabetic,Semglee,Mylan,Injection,100IU/ml,1420
+Levothyroxine,Thyroid,Synthroid,Abbott,Tablet,100mcg,520
+Levothyroxine,Thyroid,Thyrox,Getz Pharma,Tablet,100mcg,145
+Levothyroxine,Thyroid,Levoxyl,Pfizer,Tablet,100mcg,495
+Levothyroxine,Thyroid,Eltroxin,Aspen,Tablet,100mcg,480
+Levothyroxine,Thyroid,Euthyrox,Merck,Tablet,100mcg,440
+Levothyroxine,Thyroid,Thyronorm,Abbott,Tablet,100mcg,135
+Levothyroxine,Thyroid,Lethyrox,Hilton Pharma,Tablet,100mcg,125
+Fluconazole,Antifungal,Diflucan,Pfizer,Capsule,150mg,620
+Fluconazole,Antifungal,Flucomed,Getz Pharma,Capsule,150mg,180
+Fluconazole,Antifungal,Forcan,Cipla,Capsule,150mg,165
+Fluconazole,Antifungal,Fungican,Hilton Pharma,Capsule,150mg,148
+Fluconazole,Antifungal,Flucostat,Brookes Pharma,Capsule,150mg,135
+Fluconazole,Antifungal,Fluzol,Sami Pharma,Capsule,150mg,125
+Fluconazole,Antifungal,Funzela,Pfizer,Capsule,150mg,590
+Fluconazole,Antifungal,Flukin,AGP,Capsule,150mg,118
+Acyclovir,Antiviral,Zovirax,GSK,Tablet,400mg,680
+Acyclovir,Antiviral,Acivir,Cipla,Tablet,400mg,195
+Acyclovir,Antiviral,Herpex,Getz Pharma,Tablet,400mg,175
+Acyclovir,Antiviral,Acyrex,Hilton Pharma,Tablet,400mg,158
+Acyclovir,Antiviral,Acyvir,Brookes Pharma,Tablet,400mg,145
+Acyclovir,Antiviral,Cyclovir,Sami Pharma,Tablet,400mg,135
+Acyclovir,Antiviral,Acivex,AGP,Tablet,400mg,128
+Vitamin D3,Vitamins & Supplements,Vigantol,Merck,Drops,20000IU/ml,680
+Vitamin D3,Vitamins & Supplements,Calcirol,Cadila,Capsule,60000IU,145
+Vitamin D3,Vitamins & Supplements,D-Rise,USV,Capsule,60000IU,135
+Vitamin D3,Vitamins & Supplements,Cholecalciferol,Getz Pharma,Tablet,1000IU,55
+Vitamin D3,Vitamins & Supplements,Sunny D,Hilton Pharma,Tablet,5000IU,78
+Vitamin D3,Vitamins & Supplements,D-Cal,Brookes Pharma,Capsule,50000IU,125
+Vitamin D3,Vitamins & Supplements,Dekristol,Mibe,Capsule,20000IU,580
+Vitamin D3,Vitamins & Supplements,Natecal D3,Novartis,Tablet,200IU,95
+Calcium Carbonate,Vitamins & Supplements,Caltrate,Pfizer,Tablet,600mg,380
+Calcium Carbonate,Vitamins & Supplements,Calcit,Getz Pharma,Tablet,500mg,85
+Calcium Carbonate,Vitamins & Supplements,Calcium D3,Hilton Pharma,Tablet,500mg,78
+Calcium Carbonate,Vitamins & Supplements,OsCal,GSK,Tablet,500mg,360
+Calcium Carbonate,Vitamins & Supplements,Calcimax,Abbott,Tablet,500mg,320
+Calcium Carbonate,Vitamins & Supplements,Shelcal,Sun Pharma,Tablet,500mg,72
+Calcium Carbonate,Vitamins & Supplements,Calseq,Brookes Pharma,Tablet,500mg,68
+Ferrous Sulphate,Vitamins & Supplements,Feosol,Bayer,Tablet,200mg,180
+Ferrous Sulphate,Vitamins & Supplements,Fergon,Bayer,Tablet,320mg,195
+Ferrous Sulphate,Vitamins & Supplements,Ferro-Grad,Abbott,Tablet,325mg,220
+Ferrous Sulphate,Vitamins & Supplements,Ferrograd,Abbott,Tablet,325mg,215
+Ferrous Sulphate,Vitamins & Supplements,Iberet,Abbott,Tablet,105mg,245
+Ferrous Sulphate,Vitamins & Supplements,Ferifol,Getz Pharma,Tablet,200mg,65
+Ferrous Sulphate,Vitamins & Supplements,Ferodan,Hilton Pharma,Tablet,200mg,58
+Folic Acid,Vitamins & Supplements,Folvite,Pfizer,Tablet,5mg,85
+Folic Acid,Vitamins & Supplements,Folic,Getz Pharma,Tablet,5mg,25
+Folic Acid,Vitamins & Supplements,Folicid,Hilton Pharma,Tablet,5mg,22
+Folic Acid,Vitamins & Supplements,Folifer,Brookes Pharma,Tablet,5mg,18
+Folic Acid,Vitamins & Supplements,Folinext,Sami Pharma,Tablet,5mg,16
+Folic Acid,Vitamins & Supplements,Folicare,AGP,Tablet,5mg,14
+Ondansetron,Gastroenterology,Zofran,GSK,Tablet,4mg,580
+Ondansetron,Gastroenterology,Ontron,Getz Pharma,Tablet,4mg,155
+Ondansetron,Gastroenterology,Emeset,Cipla,Tablet,4mg,138
+Ondansetron,Gastroenterology,Nausil,Hilton Pharma,Tablet,4mg,125
+Ondansetron,Gastroenterology,Ondaz,Brookes Pharma,Tablet,4mg,112
+Ondansetron,Gastroenterology,Ondan,Sami Pharma,Tablet,4mg,105
+Ondansetron,Gastroenterology,Danset,Sun Pharma,Tablet,4mg,98
+Ondansetron,Gastroenterology,Vomistop,AGP,Tablet,4mg,92
+Domperidone,Gastroenterology,Motilium,Janssen,Tablet,10mg,180
+Domperidone,Gastroenterology,Domperi,Getz Pharma,Tablet,10mg,55
+Domperidone,Gastroenterology,Domped,Hilton Pharma,Tablet,10mg,48
+Domperidone,Gastroenterology,Domol,Brookes Pharma,Tablet,10mg,42
+Domperidone,Gastroenterology,Domstal,Sami Pharma,Tablet,10mg,38
+Domperidone,Gastroenterology,Motinorm,Sun Pharma,Tablet,10mg,35
+Domperidone,Gastroenterology,Nausea,AGP,Tablet,10mg,32
+Loperamide,Gastroenterology,Imodium,Janssen,Capsule,2mg,180
+Loperamide,Gastroenterology,Lopermide,Getz Pharma,Capsule,2mg,55
+Loperamide,Gastroenterology,Loperam,Hilton Pharma,Capsule,2mg,48
+Loperamide,Gastroenterology,Diarlop,Brookes Pharma,Capsule,2mg,42
+Loperamide,Gastroenterology,Loperex,Sami Pharma,Capsule,2mg,38
+Loperamide,Gastroenterology,Lomodex,AGP,Capsule,2mg,35
+Furosemide,Diuretic,Lasix,Sanofi,Tablet,40mg,85
+Furosemide,Diuretic,Fursemide,Getz Pharma,Tablet,40mg,28
+Furosemide,Diuretic,Furox,Hilton Pharma,Tablet,40mg,24
+Furosemide,Diuretic,Diurel,Brookes Pharma,Tablet,40mg,20
+Furosemide,Diuretic,Frusamid,Sami Pharma,Tablet,40mg,18
+Furosemide,Diuretic,Uremide,AGP,Tablet,40mg,16
+Furosemide,Diuretic,Lasilix,Sanofi,Injection,10mg/ml,180
+Spironolactone,Diuretic,Aldactone,Pfizer,Tablet,25mg,280
+Spironolactone,Diuretic,Spiron,Getz Pharma,Tablet,25mg,88
+Spironolactone,Diuretic,Spirolactone,Hilton Pharma,Tablet,25mg,78
+Spironolactone,Diuretic,Spiroderm,Brookes Pharma,Tablet,25mg,68
+Spironolactone,Diuretic,Spiractin,Sami Pharma,Tablet,25mg,62
+Spironolactone,Diuretic,Laractone,Sun Pharma,Tablet,25mg,58
+Sildenafil,Sexual Health,Viagra,Pfizer,Tablet,100mg,1850
+Sildenafil,Sexual Health,Silagen,Getz Pharma,Tablet,100mg,480
+Sildenafil,Sexual Health,Sildigra,Dharam,Tablet,100mg,420
+Sildenafil,Sexual Health,Silvitra,RSM,Tablet,100mg,380
+Sildenafil,Sexual Health,Kamagra,Ajanta,Tablet,100mg,350
+Sildenafil,Sexual Health,Zenegra,Alkem,Tablet,100mg,320
+Sildenafil,Sexual Health,Penegra,Zydus,Tablet,50mg,280
+Sildenafil,Sexual Health,Silenor,Currax,Tablet,100mg,1650
+Tadalafil,Sexual Health,Cialis,Eli Lilly,Tablet,20mg,1650
+Tadalafil,Sexual Health,Tadacip,Cipla,Tablet,20mg,420
+Tadalafil,Sexual Health,Tadalis,Ajanta,Tablet,20mg,380
+Tadalafil,Sexual Health,Tadarise,Sunrise,Tablet,20mg,345
+Tadalafil,Sexual Health,Tadalista,Fortune,Tablet,20mg,320
+Tadalafil,Sexual Health,Megalis,Macleods,Tablet,20mg,295
+Ceftriaxone,Antibiotic,Rocephin,Roche,Injection,1g,1850
+Ceftriaxone,Antibiotic,Ceftrix,Getz Pharma,Injection,1g,580
+Ceftriaxone,Antibiotic,Ceftone,Hilton Pharma,Injection,1g,520
+Ceftriaxone,Antibiotic,Traxone,Brookes Pharma,Injection,1g,480
+Ceftriaxone,Antibiotic,Cefatrix,Sami Pharma,Injection,1g,450
+Ceftriaxone,Antibiotic,Biotrakson,AGP,Injection,1g,420
+Ceftriaxone,Antibiotic,Monocef,Aristo,Injection,1g,395
+Clarithromycin,Antibiotic,Klacid,Abbott,Tablet,500mg,780
+Clarithromycin,Antibiotic,Claribid,Getz Pharma,Tablet,500mg,245
+Clarithromycin,Antibiotic,Claritek,Hilton Pharma,Tablet,500mg,220
+Clarithromycin,Antibiotic,Claricin,Brookes Pharma,Tablet,500mg,198
+Clarithromycin,Antibiotic,Clarirom,Sami Pharma,Tablet,500mg,185
+Clarithromycin,Antibiotic,Biaxin,Abbott,Tablet,500mg,750
+Clarithromycin,Antibiotic,Fromilid,Krka,Tablet,500mg,720
+Esomeprazole,Proton Pump Inhibitor,Nexium,AstraZeneca,Tablet,40mg,780
+Esomeprazole,Proton Pump Inhibitor,Esomep,Getz Pharma,Tablet,40mg,225
+Esomeprazole,Proton Pump Inhibitor,Esomac,Hilton Pharma,Tablet,40mg,205
+Esomeprazole,Proton Pump Inhibitor,Esocid,Brookes Pharma,Tablet,40mg,188
+Esomeprazole,Proton Pump Inhibitor,Esomez,Sami Pharma,Tablet,40mg,172
+Esomeprazole,Proton Pump Inhibitor,Sompraz,Sun Pharma,Tablet,40mg,158
+Esomeprazole,Proton Pump Inhibitor,Nexum,AGP,Tablet,40mg,148
+Pregabalin,Neuropathic Pain,Lyrica,Pfizer,Capsule,75mg,980
+Pregabalin,Neuropathic Pain,Pregab,Getz Pharma,Capsule,75mg,280
+Pregabalin,Neuropathic Pain,Pregalin,Sun Pharma,Capsule,75mg,255
+Pregabalin,Neuropathic Pain,Pregalin,Hilton Pharma,Capsule,75mg,235
+Pregabalin,Neuropathic Pain,Nervetin,Brookes Pharma,Capsule,75mg,218
+Pregabalin,Neuropathic Pain,Gabapin,Intas,Capsule,75mg,205
+Pregabalin,Neuropathic Pain,Pregalex,Sami Pharma,Capsule,75mg,195
+Gabapentin,Neuropathic Pain,Neurontin,Pfizer,Capsule,300mg,680
+Gabapentin,Neuropathic Pain,Gabantin,Sun Pharma,Capsule,300mg,185
+Gabapentin,Neuropathic Pain,Gabator,Hilton Pharma,Capsule,300mg,168
+Gabapentin,Neuropathic Pain,Gabatol,Brookes Pharma,Capsule,300mg,152
+Gabapentin,Neuropathic Pain,Gabapin,Intas,Capsule,300mg,138
+Gabapentin,Neuropathic Pain,Gabapax,Sami Pharma,Capsule,300mg,128
+Gabapentin,Neuropathic Pain,Gabapen,AGP,Capsule,300mg,118
+Lisinopril,Antihypertensive,Zestril,AstraZeneca,Tablet,10mg,380
+Lisinopril,Antihypertensive,Lisipril,Getz Pharma,Tablet,10mg,95
+Lisinopril,Antihypertensive,Lisinace,Hilton Pharma,Tablet,10mg,85
+Lisinopril,Antihypertensive,Lisitab,Brookes Pharma,Tablet,10mg,75
+Lisinopril,Antihypertensive,Lisinate,Sami Pharma,Tablet,10mg,68
+Lisinopril,Antihypertensive,Prinivil,Merck,Tablet,10mg,360
+Lisinopril,Antihypertensive,Carace,BMS,Tablet,10mg,340
+Lisinopril,Antihypertensive,Lisoril,Ipca,Tablet,10mg,62
