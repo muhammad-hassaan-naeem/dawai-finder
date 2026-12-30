@@ -1,12 +1,20 @@
 import re
-from typing import Optional, Tuple
+from typing import List, Optional, Tuple
 from thefuzz import fuzz, process
+
+from .taxonomy import KNOWN_COMBINATION_SALTS, resolve_category
 
 ACRONYMS = {
     "XR", "SR", "ER", "CR", "DR", "MR", "ES", "DS", "CF", "IV", "IM",
-    "IU", "HCL", "BP", "USP", "D3", "B12", "B6", "B1", "PK", "XL", "LP", "LA",
+    "IU", "HCL", "BP", "USP", "D3", "B12", "B6", "B1", "PK", "XL", "LP", "LA", "EC",
 }
-LOWER_UNITS = {"mg", "mcg", "ml", "g", "kg", "l", "iu", "meq"}
+RELEASE_PROFILES = ("XR", "SR", "ER", "CR", "DR", "MR", "EC", "ES", "DS", "LA", "XL", "LP")
+_RELEASE_RE = re.compile(r"(?:^|[\s\-])(XR|SR|ER|CR|DR|MR|EC|ES|DS|LA|XL|LP)(?=$|[\s\-])", re.IGNORECASE)
+_SALT_SPLIT_RE = re.compile(r"\s*(?:\+|/|&|\bwith\b|\band\b)\s*", re.IGNORECASE)
+_STRENGTH_RE = re.compile(
+    r"(\d+(?:\.\d+)?\s*(?:mg|g|ml|mcg|iu|%|unit|meq)(?:\s*/\s*\d*(?:\.\d+)?\s*(?:ml|l|g))?)",
+    re.IGNORECASE,
+)
 
 
 def normalize_name(name: str) -> str:
@@ -36,25 +44,106 @@ def parse_price(raw) -> float:
 
 
 def normalize_strength(raw: str) -> str:
-    """Extract strength including ratios like 120mg/5ml or 100IU/ml."""
+    """Extract strength including ratios like 120mg/5ml, 600mg/5ml, or 100IU/ml."""
     if not raw:
         return ""
-    m = re.search(
-        r"(\d+(?:\.\d+)?\s*(?:mg|g|ml|mcg|iu|%|unit|meq)(?:\s*/\s*\d*(?:\.\d+)?\s*(?:ml|l|g))?)",
-        str(raw),
-        re.IGNORECASE,
-    )
-    return re.sub(r"\s+", "", m.group(1)) if m else str(raw).strip()
+    s = str(raw).strip()
+    m = _STRENGTH_RE.search(s)
+    if not m:
+        return normalize_name(s)
+    token = re.sub(r"\s+", "", m.group(1)).lower()
+    return token.replace("iu", "IU").replace("meq", "mEq")
+
+
+def normalize_strength_key(raw: str) -> str:
+    return normalize_strength(raw).lower().replace(" ", "")
 
 
 def normalize_form(raw: str) -> str:
     cleaned = normalize_name(raw).title()
     mapping = {
-        "Tab": "Tablet", "Tabs": "Tablet", "Cap": "Capsule", "Caps": "Capsule",
-        "Syr": "Syrup", "Inj": "Injection", "Susp": "Suspension",
-        "Oint": "Ointment", "Crm": "Cream", "Sol": "Solution", "Drp": "Drops",
+        "Tab": "Tablet",
+        "Tabs": "Tablet",
+        "Cap": "Capsule",
+        "Caps": "Capsule",
+        "Syr": "Syrup",
+        "Inj": "Injection",
+        "Susp": "Suspension",
+        "Oint": "Ointment",
+        "Crm": "Cream",
+        "Sol": "Solution",
+        "Drp": "Drops",
+        "Supp": "Suppository",
+        "Neb": "Nebulizer",
+        "Inh": "Inhaler",
     }
     return mapping.get(cleaned, cleaned) if cleaned else "Tablet"
+
+
+def extract_release_profile(brand_name: str, explicit_profile: str = "") -> str:
+    """Extract formulation release/strength modifier; defaults to IR (immediate release)."""
+    exp = normalize_name(explicit_profile).upper()
+    if exp in RELEASE_PROFILES or exp == "IR":
+        return exp
+    m = _RELEASE_RE.search(brand_name or "")
+    return m.group(1).upper() if m else "IR"
+
+
+def parse_ingredients(generic_name: str) -> List[str]:
+    """
+    Parse a generic name into sorted canonical lowercase INN ingredient names.
+    Prevents single-salt strings from colliding with multi-ingredient combinations.
+    """
+    raw = normalize_name(generic_name)
+    raw = re.sub(r"\s*[\(\[].*?[\)\]]", "", raw).strip()
+    low = raw.lower()
+    if not low:
+        return []
+    if low in KNOWN_COMBINATION_SALTS:
+        return list(KNOWN_COMBINATION_SALTS[low])
+
+    # Strip embedded strength numbers when splitting composite generic labels
+    parts = []
+    for chunk in _SALT_SPLIT_RE.split(raw):
+        cleaned = _STRENGTH_RE.sub("", chunk).strip(" ,;-").lower()
+        cleaned = re.sub(r"\s+", " ", cleaned)
+        if cleaned:
+            parts.append(cleaned)
+    return sorted(set(parts)) if parts else [low]
+
+
+def build_salt_signature(generic_name: str) -> str:
+    ingredients = parse_ingredients(generic_name)
+    return "+".join(ingredients)
+
+
+def build_composition_signature(
+    generic_name: str,
+    strength: str,
+    explicit_signature: str = "",
+) -> str:
+    """
+    Canonical exact-composition signature used for strict generic equivalence checks:
+    e.g. 'amoxicillin+clavulanic acid|625mg' or explicit 'amoxicillin:500mg+clavulanic acid:125mg'.
+    """
+    exp = normalize_name(explicit_signature).lower().replace(" ", "")
+    if exp:
+        parts = sorted(p for p in exp.split("+") if p)
+        return "+".join(parts)
+    salt_sig = build_salt_signature(generic_name)
+    str_key = normalize_strength_key(strength) or "na"
+    return f"{salt_sig}|{str_key}"
+
+
+def normalize_generic_display(raw: str) -> str:
+    """Normalize generic display text while preserving '+' separators and acronyms."""
+    s = re.sub(r"\s*[\(\[].*?[\)\]]", "", normalize_name(raw))
+    if "+" in s:
+        parts = [normalize_brand_title(p.strip()) for p in s.split("+") if p.strip()]
+        return " + ".join(parts)
+    if s.lower() == "co-amoxiclav":
+        return "Co-Amoxiclav"
+    return normalize_brand_title(s)
 
 
 def normalize_brand_title(raw: str) -> str:
@@ -67,7 +156,7 @@ def normalize_brand_title(raw: str) -> str:
         if up in ACRONYMS:
             out.append(up)
         elif re.fullmatch(r"\d+(?:\.\d+)?(?:mg|mcg|ml|g|kg|iu|meq|%)(?:/\d*(?:\.\d+)?(?:ml|l))?", lo):
-            out.append(lo.replace("iu", "IU"))
+            out.append(lo.replace("iu", "IU").replace("meq", "mEq"))
         elif tok.isupper() and len(tok) <= 3:
             out.append(tok)
         elif "-" in tok:
@@ -98,40 +187,5 @@ def best_fuzzy_matches(query: str, choices: list, limit: int = 5, threshold: int
     return [r[0] for r in results if r[1] >= threshold]
 
 
-def infer_category(generic_name: str) -> str:
-    g = (generic_name or "").lower()
-    rules = [
-        (["cillin", "mycin", "oxacin", "floxacin", "cycline", "azithro",
-          "clav", "cefixime", "ceftriaxone", "metronidazole", "clarithro",
-          "ceftrix", "cefuroxime", "cephalexin"], "Antibiotic"),
-        (["paracetamol", "ibuprofen", "aspirin", "tramadol", "codeine"], "Analgesic"),
-        (["statin", "atorva", "simva", "rosuva", "lovastatin"], "Statin"),
-        (["metformin", "gliben", "glimep", "insulin", "sitagliptin",
-          "glargine", "semaglutide", "empagliflozin"], "Antidiabetic"),
-        (["amlodipine", "losartan", "atenolol", "ramipril", "valsartan",
-          "lisinopril", "telmisartan", "bisoprolol"], "Antihypertensive"),
-        (["omeprazole", "pantoprazole", "lansoprazole", "esomeprazole",
-          "rabeprazole"], "Proton Pump Inhibitor"),
-        (["cetirizine", "loratadine", "fexofenadine", "chlorphenamine",
-          "levocetirizine"], "Antihistamine"),
-        (["diclofenac", "naproxen", "celecoxib", "ketoprofen", "meloxicam",
-          "mefenamic"], "NSAID"),
-        (["salbutamol", "budesonide", "fluticasone", "montelukast", "ipratropium"], "Respiratory"),
-        (["pregabalin", "gabapentin"], "Neuropathic Pain"),
-        (["fluoxetine", "sertraline", "alprazolam", "diazepam",
-          "escitalopram", "clonazepam"], "Psychotropic"),
-        (["prednisolone", "dexamethasone", "hydrocortisone", "betamethasone"], "Corticosteroid"),
-        (["warfarin", "heparin", "clopidogrel", "enoxaparin", "rivaroxaban"], "Anticoagulant"),
-        (["fluconazole", "itraconazole", "clotrimazole", "terbinafine"], "Antifungal"),
-        (["acyclovir", "valacyclovir", "oseltamivir"], "Antiviral"),
-        (["levothyroxine", "methimazole", "propylthiouracil"], "Thyroid"),
-        (["furosemide", "spironolactone", "hydrochlorothiazide"], "Diuretic"),
-        (["ondansetron", "domperidone", "loperamide", "metoclopramide"], "Gastroenterology"),
-        (["vitamin", "cholecalciferol", "calcium", "ferrous", "folic",
-          "zinc", "iron"], "Vitamins & Supplements"),
-        (["sildenafil", "tadalafil", "vardenafil"], "Sexual Health"),
-    ]
-    for keywords, cat in rules:
-        if any(k in g for k in keywords):
-            return cat
-    return "General"
+def infer_category(generic_name: str, strict: bool = False) -> str:
+    return resolve_category(generic_name, strict=strict)
