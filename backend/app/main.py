@@ -1,41 +1,384 @@
-from fastapi import FastAPI, Depends, HTTPException, Query
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
-from sqlalchemy.orm import Session
-from typing import List, Optional
-from pydantic import BaseModel
+from collections import Counter
+from contextlib import asynccontextmanager
 from datetime import datetime
 import os
+from typing import List, Optional
 
-from .database import get_db, engine
-from .models import Base, Generic, Brand, RetailerPrice
-from .utils import fuzzy_match, normalize_name
+from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict
+from sqlalchemy import func
+from sqlalchemy.orm import Session, joinedload
 
-Base.metadata.create_all(bind=engine)
+from .database import engine, get_db
+from .models import Base, Brand, Generic, RetailerPrice
+from .utils import escape_like, fuzzy_match_with_score, normalize_name, normalize_strength
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
+
 
 app = FastAPI(
     title="DawaiFinder — Pakistan Generic Medicine API",
     description="Find generic alternatives and compare prices across Pakistani e-pharmacies",
-    version="2.0.0",
+    version="2.0.1",
     docs_url="/api/docs",
     redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
+    lifespan=lifespan,
 )
+
+_raw_origins = os.getenv("CORS_ORIGINS", "*").strip()
+_allowed_origins = ["*"] if _raw_origins == "*" else [o.strip() for o in _raw_origins.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
+    allow_origins=_allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET"],
     allow_headers=["*"],
 )
 
-# ── Serve built frontend (after `npm run build`) ──────────────────────────────
-FRONTEND_DIST = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-    "frontend", "dist"
+
+# ── Pydantic schemas ──────────────────────────────────────────────────────────
+
+class RetailerPriceOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    retailer: str
+    price_pkr: float
+    last_updated: datetime
+
+
+class BrandOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    manufacturer: str
+    form: str
+    strength: str
+    mrp_pkr: float
+    retailer_prices: List[RetailerPriceOut] = []
+    savings_pct: Optional[float] = None
+    comparable: bool = True
+
+
+class GenericOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    category: str
+
+
+class GenericSummaryOut(GenericOut):
+    brand_count: int
+
+
+class SearchResult(BaseModel):
+    matched_brand: BrandOut
+    generic: GenericOut
+    alternatives: List[BrandOut]
+    fuzzy_corrected: bool
+    searched_by_generic: bool = False
+    original_query: str
+
+
+class AutocompleteResult(BaseModel):
+    id: int
+    name: str
+    manufacturer: str
+    generic_name: str
+    form: str
+    strength: str
+
+
+class StatsOut(BaseModel):
+    total_generics: int
+    total_brands: int
+    total_retailer_listings: int
+    categories: int
+
+
+class HealthOut(BaseModel):
+    status: str
+    version: str
+
+
+# ── Helpers ───────────────────────────────────────────────────────────────────
+
+def _strength_key(strength: str) -> str:
+    return normalize_strength(strength).lower().replace(" ", "")
+
+
+def _is_comparable(a: Brand, ref: Brand) -> bool:
+    return (
+        a.form.strip().lower() == ref.form.strip().lower()
+        and _strength_key(a.strength) == _strength_key(ref.strength)
+    )
+
+
+def _brand_to_out(brand: Brand, reference_mrp: Optional[float] = None, comparable: bool = True) -> BrandOut:
+    sorted_prices = sorted(brand.retailer_prices, key=lambda rp: rp.price_pkr)
+    out = BrandOut(
+        id=brand.id,
+        name=brand.name,
+        manufacturer=brand.manufacturer,
+        form=brand.form,
+        strength=brand.strength,
+        mrp_pkr=brand.mrp_pkr,
+        retailer_prices=[RetailerPriceOut.model_validate(rp) for rp in sorted_prices],
+        comparable=comparable,
+    )
+    if comparable and reference_mrp and reference_mrp > 0 and brand.mrp_pkr < reference_mrp:
+        out.savings_pct = round((1 - brand.mrp_pkr / reference_mrp) * 100, 1)
+    return out
+
+
+def _pick_reference_brand(db: Session, generic_id: int) -> Optional[Brand]:
+    brands = (
+        db.query(Brand)
+        .options(joinedload(Brand.retailer_prices), joinedload(Brand.generic))
+        .filter(Brand.generic_id == generic_id)
+        .all()
+    )
+    if not brands:
+        return None
+    group_counts = Counter((b.form.strip().lower(), _strength_key(b.strength)) for b in brands)
+    primary_group, _ = max(group_counts.items(), key=lambda kv: (kv[1], kv[0]))
+    primary_brands = [
+        b for b in brands
+        if (b.form.strip().lower(), _strength_key(b.strength)) == primary_group
+    ]
+    return max(primary_brands, key=lambda b: b.mrp_pkr)
+
+
+# ── API routes (MUST be registered before the SPA catch-all route) ────────────
+
+@app.get("/api/health", response_model=HealthOut, tags=["health"])
+def health():
+    return HealthOut(status="ok", version="2.0.1")
+
+
+@app.get("/api/search", response_model=SearchResult, tags=["search"])
+def search_medicine(
+    q: str = Query(..., min_length=2, description="Brand or generic name"),
+    brand_id: Optional[int] = Query(None, gt=0, description="Exact brand ID (disambiguates duplicate names)"),
+    same_form_only: bool = Query(False, description="Only return alternatives matching form and strength"),
+    db: Session = Depends(get_db),
+):
+    q_norm = normalize_name(q)
+    if len(q_norm) < 2:
+        raise HTTPException(status_code=422, detail="Query must contain at least 2 non-space characters.")
+
+    q_lower = q_norm.lower()
+    fuzzy_corrected = False
+    searched_by_generic = False
+    brand: Optional[Brand] = None
+
+    # 0. Explicit brand ID (from autocomplete click)
+    if brand_id is not None:
+        brand = (
+            db.query(Brand)
+            .options(joinedload(Brand.generic), joinedload(Brand.retailer_prices))
+            .filter(Brand.id == brand_id)
+            .first()
+        )
+        if not brand:
+            raise HTTPException(status_code=404, detail=f"No brand found with id={brand_id}")
+
+    # 1. Exact case-insensitive brand match
+    if not brand:
+        brand = (
+            db.query(Brand)
+            .options(joinedload(Brand.generic), joinedload(Brand.retailer_prices))
+            .filter(func.lower(Brand.name) == q_lower)
+            .order_by(Brand.mrp_pkr.desc())
+            .first()
+        )
+
+    # 2. Exact case-insensitive generic match BEFORE fuzzy matching
+    #    (prevents e.g. 'Metformin' fuzzy-matching 'Tenormin' or 'Clarithromycin' -> 'Claritin')
+    if not brand:
+        generic = db.query(Generic).filter(func.lower(Generic.name) == q_lower).first()
+        if generic:
+            brand = _pick_reference_brand(db, generic.id)
+            searched_by_generic = True
+
+    # 3. Fuzzy match against BOTH brands and generics, choosing the higher score
+    if not brand:
+        all_brands = [b[0] for b in db.query(Brand.name).distinct().all()]
+        all_generics = [g[0] for g in db.query(Generic.name).all()]
+
+        best_b, score_b = fuzzy_match_with_score(q_norm, all_brands, threshold=72)
+        best_g, score_g = fuzzy_match_with_score(q_norm, all_generics, threshold=72)
+
+        if best_g and score_g > score_b:
+            generic = db.query(Generic).filter(func.lower(Generic.name) == best_g.lower()).first()
+            if generic:
+                brand = _pick_reference_brand(db, generic.id)
+                fuzzy_corrected = True
+                searched_by_generic = True
+        elif best_b:
+            brand = (
+                db.query(Brand)
+                .options(joinedload(Brand.generic), joinedload(Brand.retailer_prices))
+                .filter(func.lower(Brand.name) == best_b.lower())
+                .order_by(Brand.mrp_pkr.desc())
+                .first()
+            )
+            fuzzy_corrected = True
+
+    if not brand:
+        raise HTTPException(status_code=404, detail=f"No medicine found matching '{q_norm}'")
+
+    generic = brand.generic
+    raw_alts = (
+        db.query(Brand)
+        .options(joinedload(Brand.retailer_prices))
+        .filter(Brand.generic_id == generic.id, Brand.id != brand.id)
+        .order_by(Brand.mrp_pkr.asc())
+        .all()
+    )
+
+    alt_items = []
+    for alt in raw_alts:
+        comp = _is_comparable(alt, brand)
+        if same_form_only and not comp:
+            continue
+        alt_items.append(_brand_to_out(alt, reference_mrp=brand.mrp_pkr, comparable=comp))
+
+    # Comparable alternatives cheapest-first, followed by other forms/strengths cheapest-first
+    alt_items.sort(key=lambda item: (0 if item.comparable else 1, item.mrp_pkr))
+
+    return SearchResult(
+        matched_brand=_brand_to_out(brand, comparable=True),
+        generic=GenericOut.model_validate(generic),
+        alternatives=alt_items,
+        fuzzy_corrected=fuzzy_corrected,
+        searched_by_generic=searched_by_generic,
+        original_query=q_norm,
+    )
+
+
+@app.get("/api/autocomplete", response_model=List[AutocompleteResult], tags=["search"])
+def autocomplete(
+    q: str = Query(..., min_length=2),
+    db: Session = Depends(get_db),
+):
+    q_norm = normalize_name(q)
+    if len(q_norm) < 2:
+        return []
+
+    escaped = escape_like(q_norm)
+    prefix_pat = f"{escaped}%"
+    sub_pat = f"%{escaped}%"
+
+    prefix_matches = (
+        db.query(Brand)
+        .options(joinedload(Brand.generic))
+        .filter(Brand.name.ilike(prefix_pat, escape="\\"))
+        .order_by(Brand.name.asc())
+        .limit(8)
+        .all()
+    )
+    brand_matches = (
+        db.query(Brand)
+        .options(joinedload(Brand.generic))
+        .filter(Brand.name.ilike(sub_pat, escape="\\"))
+        .order_by(Brand.name.asc())
+        .limit(8)
+        .all()
+    )
+    generic_matches = (
+        db.query(Brand)
+        .join(Generic)
+        .options(joinedload(Brand.generic))
+        .filter(Generic.name.ilike(sub_pat, escape="\\"))
+        .order_by(Brand.mrp_pkr.desc())
+        .limit(6)
+        .all()
+    )
+
+    seen = set()
+    combined = []
+    for b in prefix_matches + brand_matches + generic_matches:
+        if b.id not in seen:
+            seen.add(b.id)
+            combined.append(b)
+        if len(combined) >= 10:
+            break
+
+    return [
+        AutocompleteResult(
+            id=b.id,
+            name=b.name,
+            manufacturer=b.manufacturer,
+            generic_name=b.generic.name,
+            form=b.form,
+            strength=b.strength,
+        )
+        for b in combined
+    ]
+
+
+@app.get("/api/generics", response_model=List[GenericSummaryOut], tags=["browse"])
+def list_generics(category: Optional[str] = None, db: Session = Depends(get_db)):
+    q = (
+        db.query(
+            Generic.id,
+            Generic.name,
+            Generic.category,
+            func.count(Brand.id).label("brand_count"),
+        )
+        .outerjoin(Brand, Brand.generic_id == Generic.id)
+        .group_by(Generic.id)
+    )
+    if category and category.strip():
+        escaped = escape_like(category.strip())
+        q = q.filter(Generic.category.ilike(f"%{escaped}%", escape="\\"))
+
+    rows = q.order_by(Generic.name.asc()).all()
+    return [
+        GenericSummaryOut(id=r.id, name=r.name, category=r.category, brand_count=r.brand_count)
+        for r in rows
+    ]
+
+
+@app.get("/api/categories", response_model=List[str], tags=["browse"])
+def list_categories(db: Session = Depends(get_db)):
+    return sorted([c[0] for c in db.query(Generic.category).distinct().all()])
+
+
+@app.get("/api/stats", response_model=StatsOut, tags=["info"])
+def stats(db: Session = Depends(get_db)):
+    return StatsOut(
+        total_generics=db.query(Generic).count(),
+        total_brands=db.query(Brand).count(),
+        total_retailer_listings=db.query(RetailerPrice).count(),
+        categories=db.query(Generic.category).distinct().count(),
+    )
+
+
+# ── Serve built frontend (MUST be registered AFTER /api/* routes) ─────────────
+
+FRONTEND_DIST = os.path.realpath(
+    os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        "frontend", "dist",
+    )
 )
+
 if os.path.isdir(FRONTEND_DIST):
-    app.mount("/assets", StaticFiles(directory=os.path.join(FRONTEND_DIST, "assets")), name="assets")
+    _assets_dir = os.path.join(FRONTEND_DIST, "assets")
+    if os.path.isdir(_assets_dir):
+        app.mount("/assets", StaticFiles(directory=_assets_dir), name="assets")
 
     @app.get("/", include_in_schema=False)
     def serve_index():
@@ -43,175 +386,12 @@ if os.path.isdir(FRONTEND_DIST):
 
     @app.get("/{full_path:path}", include_in_schema=False)
     def serve_spa(full_path: str):
-        file_path = os.path.join(FRONTEND_DIST, full_path)
-        if os.path.isfile(file_path):
-            return FileResponse(file_path)
+        # Never swallow unknown /api routes with index.html
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+
+        candidate = os.path.realpath(os.path.join(FRONTEND_DIST, full_path))
+        if os.path.commonpath([FRONTEND_DIST, candidate]) == FRONTEND_DIST and os.path.isfile(candidate):
+            return FileResponse(candidate)
+
         return FileResponse(os.path.join(FRONTEND_DIST, "index.html"))
-
-
-# ── Pydantic schemas ──────────────────────────────────────────────────────────
-
-class RetailerPriceOut(BaseModel):
-    retailer:     str
-    price_pkr:    float
-    last_updated: datetime
-    class Config: from_attributes = True
-
-
-class BrandOut(BaseModel):
-    id:              int
-    name:            str
-    manufacturer:    str
-    form:            str
-    strength:        str
-    mrp_pkr:         float
-    retailer_prices: List[RetailerPriceOut] = []
-    savings_pct:     Optional[float] = None
-    class Config: from_attributes = True
-
-
-class GenericOut(BaseModel):
-    id:       int
-    name:     str
-    category: str
-    class Config: from_attributes = True
-
-
-class SearchResult(BaseModel):
-    matched_brand:   BrandOut
-    generic:         GenericOut
-    alternatives:    List[BrandOut]
-    fuzzy_corrected: bool
-    original_query:  str
-
-
-class AutocompleteResult(BaseModel):
-    name:         str
-    manufacturer: str
-    generic_name: str
-    form:         str
-    strength:     str
-
-
-# ── Helpers ───────────────────────────────────────────────────────────────────
-
-def _brand_to_out(brand: Brand, reference_mrp: float = None) -> BrandOut:
-    out = BrandOut.model_validate(brand)
-    if reference_mrp and brand.mrp_pkr < reference_mrp:
-        out.savings_pct = round((1 - brand.mrp_pkr / reference_mrp) * 100, 1)
-    return out
-
-
-# ── API routes ────────────────────────────────────────────────────────────────
-
-@app.get("/api/health", tags=["health"])
-def health():
-    return {"status": "ok", "version": "2.0.0"}
-
-
-@app.get("/api/search", response_model=SearchResult, tags=["search"])
-def search_medicine(
-    q: str = Query(..., min_length=2, description="Brand or generic name"),
-    db: Session = Depends(get_db),
-):
-    q_norm          = normalize_name(q)
-    fuzzy_corrected = False
-
-    # 1. Exact brand match
-    brand = db.query(Brand).filter(Brand.name.ilike(q_norm)).first()
-
-    # 2. Fuzzy brand match
-    if not brand:
-        all_brands = [b.name for b in db.query(Brand.name).all()]
-        best = fuzzy_match(q_norm, all_brands, threshold=55)
-        if best:
-            brand           = db.query(Brand).filter(Brand.name.ilike(best)).first()
-            fuzzy_corrected = True
-
-    # 3. Exact generic match → return most expensive brand (reference point)
-    if not brand:
-        generic = db.query(Generic).filter(Generic.name.ilike(q_norm)).first()
-        if not generic:
-            all_generics = [g.name for g in db.query(Generic.name).all()]
-            best_g = fuzzy_match(q_norm, all_generics, threshold=55)
-            if best_g:
-                generic         = db.query(Generic).filter(Generic.name.ilike(best_g)).first()
-                fuzzy_corrected = True
-        if generic:
-            brand = (
-                db.query(Brand)
-                .filter(Brand.generic_id == generic.id)
-                .order_by(Brand.mrp_pkr.desc())
-                .first()
-            )
-
-    if not brand:
-        raise HTTPException(status_code=404, detail=f"No medicine found matching '{q}'")
-
-    generic      = brand.generic
-    alternatives = (
-        db.query(Brand)
-        .filter(Brand.generic_id == generic.id, Brand.id != brand.id)
-        .order_by(Brand.mrp_pkr.asc())
-        .all()
-    )
-
-    return SearchResult(
-        matched_brand   = _brand_to_out(brand),
-        generic         = GenericOut.model_validate(generic),
-        alternatives    = [_brand_to_out(a, reference_mrp=brand.mrp_pkr) for a in alternatives],
-        fuzzy_corrected = fuzzy_corrected,
-        original_query  = q,
-    )
-
-
-@app.get("/api/autocomplete", response_model=List[AutocompleteResult], tags=["search"])
-def autocomplete(q: str = Query(..., min_length=2), db: Session = Depends(get_db)):
-    brand_matches = (
-        db.query(Brand).join(Generic)
-        .filter(Brand.name.ilike(f"%{q}%"))
-        .limit(8).all()
-    )
-    generic_matches = (
-        db.query(Brand).join(Generic)
-        .filter(Generic.name.ilike(f"%{q}%"))
-        .limit(4).all()
-    )
-    seen     = {b.id for b in brand_matches}
-    combined = brand_matches + [b for b in generic_matches if b.id not in seen]
-    return [
-        AutocompleteResult(
-            name         = b.name,
-            manufacturer = b.manufacturer,
-            generic_name = b.generic.name,
-            form         = b.form,
-            strength     = b.strength,
-        )
-        for b in combined[:10]
-    ]
-
-
-@app.get("/api/generics", tags=["browse"])
-def list_generics(category: Optional[str] = None, db: Session = Depends(get_db)):
-    q = db.query(Generic)
-    if category:
-        q = q.filter(Generic.category.ilike(f"%{category}%"))
-    return [
-        {"id": g.id, "name": g.name, "category": g.category, "brand_count": len(g.brands)}
-        for g in q.order_by(Generic.name).all()
-    ]
-
-
-@app.get("/api/categories", tags=["browse"])
-def list_categories(db: Session = Depends(get_db)):
-    return sorted([c[0] for c in db.query(Generic.category).distinct().all()])
-
-
-@app.get("/api/stats", tags=["info"])
-def stats(db: Session = Depends(get_db)):
-    return {
-        "total_generics":          db.query(Generic).count(),
-        "total_brands":            db.query(Brand).count(),
-        "total_retailer_listings": db.query(RetailerPrice).count(),
-        "categories":              db.query(Generic.category).distinct().count(),
-    }
