@@ -12,6 +12,8 @@ build/
 
 # Database (generated — don't commit)
 data/medicines.db
+data/medicines.db-shm
+data/medicines.db-wal
 data/drap_pdfs/
 data/kaggle_raw/
 data/dawaai_scraped_urls.txt

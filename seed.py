@@ -135,7 +135,7 @@ def seed(strict_taxonomy: bool = True):
                 mrp = parse_price(row.get("mrp_pkr"))
 
                 if not gname or not bname or mrp <= 0:
-                    print(f"  ⚠ Skipping invalid medicine row {line_no}: {bname!r} / {gname!r}")
+                    print(f"  [WARN] Skipping invalid medicine row {line_no}: {bname!r} / {gname!r}")
                     skipped_brands += 1
                     continue
 
@@ -151,7 +151,7 @@ def seed(strict_taxonomy: bool = True):
                 comp_sig = build_composition_signature(gname, strength, explicit_signature=explicit_sig)
                 ident = (generic.id, bname.lower(), mfr.lower(), form.lower(), strength.lower(), release_profile.upper())
                 if ident in brand_identities:
-                    print(f"  ⚠ Skipping duplicate brand row {line_no}: {bname} ({mfr}, {form}, {strength}, {release_profile})")
+                    print(                    f"  [WARN] Skipping duplicate brand row {line_no}: {bname} ({mfr}, {form}, {strength}, {release_profile})")
                     skipped_brands += 1
                     continue
 
@@ -175,7 +175,7 @@ def seed(strict_taxonomy: bool = True):
 
         db.commit()
         print(
-            f"  ✓ {len(ingredients_map)} ingredients, {len(generics_map)} generics, {brand_count} brands"
+            f"  [OK] {len(ingredients_map)} ingredients, {len(generics_map)} generics, {brand_count} brands"
             + (f" ({skipped_brands} skipped)" if skipped_brands else "")
         )
 
@@ -201,7 +201,7 @@ def seed(strict_taxonomy: bool = True):
                     brand = _pick_matching_brand(candidates, price, mfr)
                     rp_key = (brand.id, retailer.lower())
                     if rp_key in seen_rp:
-                        print(f"  ⚠ Skipping duplicate retailer price row {line_no}: {bname} @ {retailer}")
+                        print(f"  [WARN] Skipping duplicate retailer price row {line_no}: {bname} @ {retailer}")
                         skipped_prices += 1
                         continue
 
@@ -209,7 +209,7 @@ def seed(strict_taxonomy: bool = True):
                     if above_mrp:
                         flagged_mrp += 1
                         print(
-                            f"  ⚠ MRP anomaly row {line_no}: {brand.name} ({brand.manufacturer}) "
+                            f"  [WARN] MRP anomaly row {line_no}: {brand.name} ({brand.manufacturer}) "
                             f"@ {retailer} listed Rs {price} > MRP Rs {brand.mrp_pkr}"
                         )
 
@@ -224,14 +224,14 @@ def seed(strict_taxonomy: bool = True):
                     )
                     count += 1
         else:
-            print(f"  ⚠ Optional file not found, skipping: {retailers_csv}")
+            print(f"  [WARN] Optional file not found, skipping: {retailers_csv}")
 
         db.commit()
         print(
-            f"  ✓ {count} retailer listings ({flagged_mrp} flagged above MRP)"
+            f"  [OK] {count} retailer listings ({flagged_mrp} flagged above MRP)"
             + (f" ({skipped_prices} skipped)" if skipped_prices else "")
         )
-        print("\n✅ Database seeded successfully.")
+        print("\n[OK] Database seeded successfully.")
     except Exception:
         db.rollback()
         raise
