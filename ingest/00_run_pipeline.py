@@ -33,7 +33,7 @@ def log(msg):
     line = f"[{ts}] {msg}"
     print(line)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    with open(LOG_FILE, "a") as f:
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
         f.write(line + "\n")
 
 
@@ -124,7 +124,7 @@ def run_stage3():
     files = download_datasets(KAGGLE_DIR)
     if not files:
         log("  ⚠ No Kaggle files found — set KAGGLE_USERNAME + KAGGLE_KEY env vars")
-        log("    Or: python ingest/03_kaggle_merge.py --local /path/to/csvs")
+        log("    Or: python ingest/kaggle_merge.py --local /path/to/csvs")
         return
 
     records = merge_files(files)
