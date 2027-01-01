@@ -35,7 +35,6 @@ dawai-finder/
 │   ├── drap_pdf_parser.py      ← DRAP price-list parser
 │   ├── dawaai_scraper.py       ← Dawaai product scraper
 │   ├── kaggle_merge.py         ← Kaggle dataset merger
-│   └── sources/                ← Source adapters
 │
 ├── data/
 │   ├── sample_medicines.csv    ← 460 sample medicine rows
